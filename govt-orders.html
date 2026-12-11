@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Government Orders - Dr. Snehasis Banerjee</title>
+<link rel="icon" href="snehasis_pp.ico">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: url('bg.jpg') no-repeat center fixed;
+        background-size: cover;
+    }
+
+    .college-image {
+        display: block;
+        margin: 0px auto;
+        width: 1000px;
+        max-width: 100%;
+        opacity: 0.85;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .overlay {
+        background: rgba(255,255,255,0.88);
+        min-height: 100vh;
+        padding: 40px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+        background: #003366;
+        padding: 10px 15px;
+        margin-bottom: 25px;
+        border-radius: 4px;
+    }
+
+    .navbar ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 22px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .navbar a:hover, .navbar a.active {
+        text-decoration: underline;
+        color: #ffd700;
+    }
+
+    /* Main Layout Flexbox */
+    .content-wrapper {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+    }
+
+    .main-content {
+        flex: 3;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+        flex: 1;
+        background: #f4f8fc;
+        padding: 20px;
+        border-left: 4px solid #003366;
+        border-radius: 6px;
+        position: sticky;
+        top: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .sidebar h3 {
+        color: #003366;
+        margin-top: 0;
+        font-size: 1.2em;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 10px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .sidebar li {
+        margin-bottom: 15px;
+        font-size: 14px;
+    }
+
+    .sidebar a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .sidebar a:hover {
+        color: #003366;
+        text-decoration: underline;
+    }
+
+    h1 { color: #003366; margin-top: 0; }
+
+    /* Search Box */
+    .search-box {
+        width: 100%;
+        padding: 10px 14px;
+        margin: 15px 0 20px 0;
+        border: 1px solid #bbb;
+        border-radius: 5px;
+        font-size: 15px;
+        box-sizing: border-box;
+    }
+
+    /* Orders Table */
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .orders-table th {
+        background: #003366;
+        color: white;
+        text-align: left;
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+
+    .orders-table td {
+        padding: 12px 15px;
+        border-bottom: 1px solid #e0e6ed;
+        font-size: 14.5px;
+        color: #222;
+    }
+
+    .orders-table tr:hover {
+        background: #f4f8fc;
+    }
+
+    .pdf-btn {
+        display: inline-block;
+        background: #003366;
+        color: white !important;
+        padding: 6px 12px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .pdf-btn:hover {
+        background: #002244;
+    }
+
+    footer {
+        margin-top: 40px;
+        text-align: center;
+        color: #666;
+        padding-bottom: 20px;
+    }
+
+    @media (max-width: 850px) {
+        .content-wrapper {
+            flex-direction: column;
+        }
+        .sidebar {
+            width: 100%;
+            position: static;
+            order: -1;
+            box-sizing: border-box;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <img src="college.jpg" alt="College Campus" class="college-image">
+    <div class="overlay">
+        <div class="container">
+
+            <div class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="discussion.html">Discussion</a></li>
+                    <li><a href="UG_chemistry.html">UG Chemistry</a></li>
+                    <li><a href="stereographic_projection.html">Group Theory</a></li>
+                    <li><a href="chemsoft.html">Chemistry Software</a></li>
+                    <li><a href="govt-orders.html" class="active">Govt. Orders</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="content-wrapper">
+                <div class="main-content">
+                    <h1>Government Orders & Circulars</h1>
+                    <p style="color:#444;">Important circulars, notifications, and memoranda (Department of Higher Education / WBES).</p>
+
+                    <input type="text" id="search-input" class="search-box" placeholder="Search by memo number, keyword, or date..." onkeyup="filterOrders()">
+
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 130px;">Date</th>
+                                <th>Order Title / Memo No.</th>
+                                <th style="width: 110px; text-align: center;">Document</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <tr>
+                                <td colspan="3">Loading government orders...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <aside class="sidebar">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://wbhed.gov.in" target="_blank">Dept. of Higher Education, WB</a></li>
+                        <li><a href="https://hooghlymohsincollege.ac.in" target="_blank">Hooghly Mohsin College</a></li>
+                        <li><a href="admin.html">Admin Upload Portal</a></li>
+                    </ul>
+
+                    <div style="margin-top: 25px; font-size: 13px; color: #666;">
+                        <p><i>All documents are provided in PDF format for academic and administrative reference.</i></p>
+                    </div>
+                </aside>
+            </div>
+
+            <footer>
+                © 2026 Dr. Snehasis Banerjee
+            </footer>
+        </div>
+    </div>
+
+<script>
+    let allOrders = [];
+
+    // Fetch orders.json with cache-busting timestamp so new uploads show immediately
+    fetch('orders.json?t=' + new Date().getTime())
+        .then(response => response.json())
+        .then(data => {
+            // Sort newest date first
+            allOrders = data.sort((a, b) => new Date(b.date) - new Date(a.date));
+            renderTable(allOrders);
+        })
+        .catch(() => {
+            document.getElementById('orders-tbody').innerHTML =
+                '<tr><td colspan="3">No orders found or orders.json not created yet.</td></tr>';
+        });
+
+    function renderTable(orders) {
+        const tbody = document.getElementById('orders-tbody');
+        tbody.innerHTML = '';
+
+        if (orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3">No matching government orders found.</td></tr>';
+            return;
+        }
+
+        orders.forEach(order => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>${order.date}</strong></td>
+                <td>${order.title}</td>
+                <td style="text-align: center;">
+                    <a href="${order.file}" target="_blank" class="pdf-btn">View PDF</a>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function filterOrders() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const filtered = allOrders.filter(order =>
+            order.title.toLowerCase().includes(query) ||
+            order.date.toLowerCase().includes(query)
+        );
+        renderTable(filtered);
+    }
+</script>
+
+</body>
+</html>
