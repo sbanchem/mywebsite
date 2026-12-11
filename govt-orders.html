@@ -216,19 +216,20 @@
                     <h1>Government Orders & Circulars</h1>
                     <p style="color:#444;">Important circulars, notifications, and memoranda (Department of Higher Education / WBES).</p>
 
-                    <input type="text" id="search-input" class="search-box" placeholder="Search by memo number, keyword, or date..." onkeyup="filterOrders()">
+                    <input type="text" id="search-input" class="search-box" placeholder="Search by order number, keyword, or date..." onkeyup="filterOrders()">
 
                     <table class="orders-table">
                         <thead>
                             <tr>
-                                <th style="width: 130px;">Date</th>
-                                <th>Order Title / Memo No.</th>
+                                <th style="width: 120px;">Date</th>
+                                <th style="width: 180px;">Order / Memo No.</th>
+                                <th>Subject / Title</th>
                                 <th style="width: 110px; text-align: center;">Document</th>
                             </tr>
                         </thead>
                         <tbody id="orders-tbody">
                             <tr>
-                                <td colspan="3">Loading government orders...</td>
+                                <td colspan="4">Loading government orders...</td>
                             </tr>
                         </tbody>
                     </table>
@@ -267,7 +268,7 @@
         })
         .catch(() => {
             document.getElementById('orders-tbody').innerHTML =
-                '<tr><td colspan="3">No orders found or orders.json not created yet.</td></tr>';
+                '<tr><td colspan="4">No orders found or orders.json not created yet.</td></tr>';
         });
 
     function renderTable(orders) {
@@ -275,7 +276,7 @@
         tbody.innerHTML = '';
 
         if (orders.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="3">No matching government orders found.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4">No matching government orders found.</td></tr>';
             return;
         }
 
@@ -283,6 +284,7 @@
             const row = document.createElement('tr');
             row.innerHTML = `
                 <td><strong>${order.date}</strong></td>
+                <td>${order.orderNo || '-'}</td>
                 <td>${order.title}</td>
                 <td style="text-align: center;">
                     <a href="${order.file}" target="_blank" class="pdf-btn">View PDF</a>
@@ -295,6 +297,7 @@
     function filterOrders() {
         const query = document.getElementById('search-input').value.toLowerCase();
         const filtered = allOrders.filter(order =>
+            (order.orderNo && order.orderNo.toLowerCase().includes(query)) ||
             order.title.toLowerCase().includes(query) ||
             order.date.toLowerCase().includes(query)
         );
