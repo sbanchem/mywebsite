@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Portal - Upload Govt Order</title>
+<link rel="icon" href="snehasis_pp.ico">
 <style>
     body {
         font-family: "Segoe UI", Arial, sans-serif;
@@ -13,6 +14,8 @@
         align-items: center;
         min-height: 100vh;
         margin: 0;
+        padding: 15px;
+        box-sizing: border-box;
     }
     .card {
         background: white;
@@ -20,7 +23,7 @@
         border-radius: 8px;
         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         width: 100%;
-        max-width: 450px;
+        max-width: 460px;
         border-top: 5px solid #003366;
     }
     h2 { color: #003366; margin-top: 0; }
@@ -32,6 +35,7 @@
         border: 1px solid #ccc;
         border-radius: 4px;
         box-sizing: border-box;
+        font-size: 14px;
     }
     button {
         margin-top: 20px;
@@ -58,16 +62,19 @@
 
     <!-- Step 1: Login Section -->
     <div id="login-box">
-        <p style="font-size: 14px; color: #555;">Enter your GitHub Admin Token to unlock publishing.</p>
-        <label>Admin Token (GitHub PAT)</label>
-        <input type="password" id="token-input" placeholder="github_pat_...">
+        <p style="font-size: 14px; color: #555;">Enter your admin password to unlock publishing.</p>
+        <label>Admin Password</label>
+        <input type="password" id="pwd-input" placeholder="Enter your short password" onkeypress="if(event.key==='Enter') login()">
         <button onclick="login()">Login</button>
     </div>
 
     <!-- Step 2: Upload Form Section -->
     <div id="upload-box" class="hidden">
-        <label>Order Title / Memo No.</label>
-        <input type="text" id="order-title" placeholder="e.g., Memo No. 124-Edn(U) - Promotion Order">
+        <label>Order / Memo Number</label>
+        <input type="text" id="order-no" placeholder="e.g., 124-Edn(U)/1M-45/2026">
+
+        <label>Subject / Order Title</label>
+        <input type="text" id="order-title" placeholder="e.g., Guidelines for CAS Promotion">
 
         <label>Order Date</label>
         <input type="date" id="order-date">
@@ -83,35 +90,19 @@
 </div>
 
 <script>
-    // ====== CONFIGURE YOUR GITHUB DETAILS HERE ======
-    const GITHUB_USERNAME = "sbanchem"; 
+    // ====== CONFIGURE YOUR ENCRYPTED TOKEN BELOW ======
+    const GITHUB_USERNAME = "sbanchem";
     const REPO_NAME = "mywebsite";
-    const BRANCH = "main"; // Change to "master" if your default branch is master
-    // ================================================
+    const BRANCH = "main";
+    const ENCRYPTED_TOKEN = '{"s":"PASTE_YOUR_SALT","i":"PASTE_YOUR_IV","c":"PASTE_YOUR_CIPHER"}';
+    // ==================================================
 
-    // Auto-fill today's date
+    let activeToken = sessionStorage.getItem('gh_decrypted_token') || "";
     document.getElementById('order-date').valueAsDate = new Date();
 
-    // Check if token is already saved in browser
-    window.onload = () => {
-        if (localStorage.getItem('gh_admin_token')) {
-            document.getElementById('login-box').classList.add('hidden');
-            document.getElementById('upload-box').classList.remove('hidden');
-        }
-    };
-
-    function login() {
-        const token = document.getElementById('token-input').value.trim();
-        if (!token) return alert("Please enter your token.");
-        localStorage.setItem('gh_admin_token', token);
+    if (activeToken) {
         document.getElementById('login-box').classList.add('hidden');
         document.getElementById('upload-box').classList.remove('hidden');
-        setStatus("Logged in successfully.", "green");
-    }
-
-    function logout() {
-        localStorage.removeItem('gh_admin_token');
-        location.reload();
     }
 
     function setStatus(msg, color = "#003366") {
@@ -120,7 +111,34 @@
         el.innerText = msg;
     }
 
-    // Helper to convert File to Base64
+    async function login() {
+        const pwd = document.getElementById('pwd-input').value;
+        if (!pwd) return alert("Please enter your password.");
+        try {
+            const data = JSON.parse(ENCRYPTED_TOKEN);
+            const b2u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+            const keyMat = await crypto.subtle.importKey("raw", new TextEncoder().encode(pwd), "PBKDF2", false, ["deriveKey"]);
+            const key = await crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt: b2u(data.s), iterations: 100000, hash: "SHA-256" },
+                keyMat, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+            );
+            const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b2u(data.i) }, key, b2u(data.c));
+            activeToken = new TextDecoder().decode(dec);
+            sessionStorage.setItem('gh_decrypted_token', activeToken);
+
+            document.getElementById('login-box').classList.add('hidden');
+            document.getElementById('upload-box').classList.remove('hidden');
+            setStatus("Unlocked successfully.", "green");
+        } catch (e) {
+            setStatus("Incorrect password or invalid encrypted token.", "red");
+        }
+    }
+
+    function logout() {
+        sessionStorage.removeItem('gh_decrypted_token');
+        location.reload();
+    }
+
     function fileToBase64(file) {
         return new Promise((resolve, reject) => {
             const reader = new FileReader();
@@ -131,18 +149,17 @@
     }
 
     async function publishOrder() {
-        const token = localStorage.getItem('gh_admin_token');
+        const orderNo = document.getElementById('order-no').value.trim();
         const title = document.getElementById('order-title').value.trim();
         const date = document.getElementById('order-date').value;
         const fileInput = document.getElementById('order-pdf');
         const btn = document.getElementById('upload-btn');
 
-        if (!title || !date || fileInput.files.length === 0) {
-            return alert("Please fill in the title, date, and select a PDF.");
+        if (!orderNo || !title || !date || fileInput.files.length === 0) {
+            return alert("Please fill in the order number, title, date, and select a PDF.");
         }
 
         const file = fileInput.files[0];
-        // Create clean filename: timestamp_cleanname.pdf
         const safeName = Date.now() + "_" + file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
         const pdfPath = `orders/${safeName}`;
 
@@ -156,36 +173,39 @@
             const pdfRes = await fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/contents/${pdfPath}`, {
                 method: "PUT",
                 headers: {
-                    "Authorization": `Bearer ${token}`,
+                    "Authorization": `Bearer ${activeToken}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: `Upload order PDF: ${title}`,
+                    message: `Upload order PDF: ${orderNo} - ${title}`,
                     content: pdfBase64,
                     branch: BRANCH
                 })
             });
 
-            if (!pdfRes.ok) throw new Error("Failed to upload PDF. Check your token or repo settings.");
+            if (!pdfRes.ok) throw new Error("Failed to upload PDF. Check token permissions or repository settings.");
 
             setStatus("2/3 Reading existing orders.json...");
 
-            // 2. Fetch existing orders.json to get its SHA and current list
+            // 2. Fetch existing orders.json
             const jsonUrl = `https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/contents/orders.json?ref=${BRANCH}`;
             const jsonGet = await fetch(jsonUrl, {
-                headers: { "Authorization": `Bearer ${token}` }
+                headers: { "Authorization": `Bearer ${activeToken}` }
             });
-            const jsonData = await jsonGet.json();
-            const currentOrders = JSON.parse(atob(jsonData.content));
 
-            // Append new order
+            if (!jsonGet.ok) throw new Error("orders.json not found in repository root.");
+
+            const jsonData = await jsonGet.json();
+            const currentOrders = JSON.parse(decodeURIComponent(escape(atob(jsonData.content))));
+
+            // Append new order with orderNo
             currentOrders.push({
+                orderNo: orderNo,
                 title: title,
                 date: date,
                 file: pdfPath
             });
 
-            // Encode updated JSON properly (supports UTF-8/Bengali characters)
             const updatedJsonBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(currentOrders, null, 2))));
 
             setStatus("3/3 Updating website index...");
@@ -194,11 +214,11 @@
             const jsonPut = await fetch(`https://api.github.com/repos/${GITHUB_USERNAME}/${REPO_NAME}/contents/orders.json`, {
                 method: "PUT",
                 headers: {
-                    "Authorization": `Bearer ${token}`,
+                    "Authorization": `Bearer ${activeToken}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    message: `Add order entry: ${title}`,
+                    message: `Add order entry: ${orderNo}`,
                     content: updatedJsonBase64,
                     sha: jsonData.sha,
                     branch: BRANCH
@@ -207,7 +227,8 @@
 
             if (!jsonPut.ok) throw new Error("PDF uploaded, but failed to update orders.json.");
 
-            setStatus("Published! Your site will update in ~30 seconds.", "green");
+            setStatus("Published! Your site will update in ~30–60 seconds.", "green");
+            document.getElementById('order-no').value = "";
             document.getElementById('order-title').value = "";
             fileInput.value = "";
 
