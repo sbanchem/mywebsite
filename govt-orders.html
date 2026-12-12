@@ -258,11 +258,16 @@
 <script>
     let allOrders = [];
 
-    // Fetch orders.json with cache-busting timestamp so new uploads show immediately
+    function formatDate(dateStr) {
+        if (!dateStr) return '-';
+        const parts = dateStr.split('-'); // Expects YYYY-MM-DD
+        if (parts.length !== 3) return dateStr;
+        return `${parts[2]}-${parts[1]}-${parts[0]}`; // Returns DD-MM-YYYY
+    }
+
     fetch('orders.json?t=' + new Date().getTime())
         .then(response => response.json())
         .then(data => {
-            // Sort newest date first
             allOrders = data.sort((a, b) => new Date(b.date) - new Date(a.date));
             renderTable(allOrders);
         })
@@ -283,7 +288,7 @@
         orders.forEach(order => {
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td><strong>${order.date}</strong></td>
+                <td><strong>${formatDate(order.date)}</strong></td>
                 <td>${order.orderNo || '-'}</td>
                 <td>${order.title}</td>
                 <td style="text-align: center;">
@@ -299,7 +304,7 @@
         const filtered = allOrders.filter(order =>
             (order.orderNo && order.orderNo.toLowerCase().includes(query)) ||
             order.title.toLowerCase().includes(query) ||
-            order.date.toLowerCase().includes(query)
+            formatDate(order.date).toLowerCase().includes(query)
         );
         renderTable(filtered);
     }
