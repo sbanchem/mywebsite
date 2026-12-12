@@ -211,39 +211,7 @@ rxiv<!DOCTYPE html>
 							
                             <p>Computational Chemistry | DFT | TDDFT</p>
 
-<h2>Government Orders & Notices</h2>
-<ul id="govt-orders-list">
-    <li>Loading orders...</li>
-</ul>
 
-<script>
-    // Automatically fetches orders.json and builds the HTML list
-    fetch('orders.json?t=' + new Date().getTime())
-        .then(response => response.json())
-        .then(orders => {
-            const list = document.getElementById('govt-orders-list');
-            list.innerHTML = '';
-            if (orders.length === 0) {
-                list.innerHTML = '<li>No orders uploaded yet.</li>';
-                return;
-            }
-            // Show newest first
-            orders.reverse().forEach(order => {
-                const li = document.createElement('li');
-                li.style.marginBottom = '10px';
-                li.innerHTML = `
-                    <strong>${order.date}</strong>: 
-                    <a href="${order.file}" target="_blank" style="color:#003366; font-weight:600;">
-                        ${order.title} (PDF)
-                    </a>
-                `;
-                list.appendChild(li);
-            });
-        })
-        .catch(err => {
-            document.getElementById('govt-orders-list').innerHTML = '<li>Unable to load orders.</li>';
-        });
-</script>
 							
                         </div>
                     </div>
