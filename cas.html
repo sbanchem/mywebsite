@@ -29,7 +29,30 @@
       border: none;
       display: block;
     }
-    /* Covers Streamlit's bottom-right embed badge and redirects to your homepage */
+    /* Covers Streamlit's bottom-left badge */
+    .left-brand-shield {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 245px;
+      height: 42px;
+      background: #F0F2F6;
+      color: #1B365D;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-top: 1px solid #DCE1E8;
+      border-right: 1px solid #DCE1E8;
+      z-index: 9999;
+    }
+    .left-brand-shield:hover {
+      color: #6A0DAD;
+      text-decoration: underline;
+    }
+    /* Covers Streamlit's bottom-right embed badge */
     .corner-brand-shield {
       position: fixed;
       right: 0;
@@ -61,10 +84,14 @@
   </div>
 
   <iframe
-    src="https://caschecker.streamlit.app/?embed=true&embed_options=hide_loading_screen"
+    src="https://caschecker.streamlit.app/?embed=true"
     allow="clipboard-read; clipboard-write"
     title="WBES CAS File Scrutiniser">
   </iframe>
+
+  <a class="left-brand-shield" href="https://snehasis.co.in" target="_blank">
+    Hooghly Mohsin College • IQAC
+  </a>
 
   <a class="corner-brand-shield" href="https://snehasis.co.in" target="_blank">
     🌐 snehasis.co.in
