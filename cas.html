@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WBES CAS File Scrutiniser — Dr. Snehasis Banerjee (snehasis.co.in)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+    .top-brand-bar {
+      height: 44px;
+      background: linear-gradient(90deg, #1B365D, #6A0DAD);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+    .top-brand-bar a {
+      color: #FFD166;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .top-brand-bar a:hover { text-decoration: underline; }
+    iframe {
+      width: 100%;
+      height: calc(100vh - 44px);
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-brand-bar">
+    <span><strong>WBES CAS File Scrutiniser</strong> • Developed by Dr. Snehasis Banerjee</span>
+    <a href="https://snehasis.co.in">← Back to snehasis.co.in (Notes, G.O.s &amp; Tools)</a>
+  </div>
+
+  <!-- Add ?embed=true to hide Streamlit's default top chrome -->
+  <iframe
+    src="https://sbplot.streamlit.app//?embed=true"
+    allow="clipboard-read; clipboard-write"
+    title="WBES CAS File Scrutiniser">
+  </iframe>
+</body>
+</html>
