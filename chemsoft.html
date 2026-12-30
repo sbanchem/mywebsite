@@ -11,101 +11,128 @@
     body {
         margin: 0;
         font-family: "Segoe UI", Arial, sans-serif;
-        background: #f0f2f5;
-        color: #333;
+        background: linear-gradient(135deg, #f8faff 0%, #eef2ff 50%, #fdf2f8 100%);
+        color: #1e293b;
         line-height: 1.5;
+        min-height: 100vh;
     }
 
     .container {
-        max-width: 960px;
-        margin: 30px auto;
+        max-width: 1080px;
+        margin: 25px auto;
         padding: 0 20px;
     }
 
     .page-header {
         text-align: center;
-        background: #003366;
+        background: linear-gradient(135deg, #003366 0%, #3b4ca8 60%, #7c3aed 100%);
         color: white;
-        padding: 25px 20px;
-        border-radius: 12px;
-        margin-bottom: 25px;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        padding: 22px 20px;
+        border-radius: 14px;
+        margin-bottom: 24px;
+        box-shadow: 0 6px 20px rgba(59, 76, 168, 0.22);
     }
 
-    .page-header h1 { margin: 0; font-size: 2em; }
-    .page-header p { margin: 6px 0 0; opacity: 0.9; font-size: 1em; }
+    .page-header h1 { margin: 0; font-size: 1.9em; letter-spacing: -0.01em; }
+    .page-header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.98em; }
 
     .tools-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
         gap: 20px;
     }
 
     .tool-card {
-        background: white;
-        padding: 22px;
-        border-radius: 12px;
-        border-top: 5px solid #003366;
-        box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .tool-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Distinct colorful top accents per card */
+    .card-uv { border-top: 5px solid #0284c7; }
+    .card-pdf { border-top: 5px solid #e11d48; }
+    .card-conv { border-top: 5px solid #7c3aed; }
 
     .tool-card h2 {
         margin: 0 0 8px;
-        color: #003366;
-        font-size: 1.5em;
+        font-size: 1.4em;
     }
 
-    .tool-card h2 span { color: #e11d48; }
+    .card-uv h2 { color: #0369a1; }
+    .card-pdf h2 { color: #003366; }
+    .card-pdf h2 span { color: #e11d48; }
+    .card-conv h2 { color: #3b4ca8; }
+    .card-conv h2 span {
+        background: linear-gradient(90deg, #d61f87, #7c3aed);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 
     .tool-card p {
         margin: 0 0 12px;
-        font-size: 0.95em;
-        color: #555;
+        font-size: 0.92em;
+        color: #475569;
     }
 
     .tool-card ul {
         margin: 0 0 18px;
         padding-left: 18px;
-        font-size: 0.92em;
+        font-size: 0.9em;
+        color: #334155;
     }
 
-    .tool-card li { margin-bottom: 6px; }
+    .tool-card li { margin-bottom: 5px; }
 
     .app-link {
         display: inline-block;
         text-align: center;
-        padding: 11px 22px;
-        background: #28a745;
+        padding: 10px 20px;
         color: white;
         text-decoration: none;
         font-weight: bold;
+        font-size: 0.94em;
         border-radius: 50px;
-        transition: transform 0.2s, background 0.2s;
+        transition: transform 0.2s, filter 0.2s;
     }
 
-    .app-link:hover { transform: scale(1.03); background: #218838; }
+    .btn-uv { background: linear-gradient(90deg, #0284c7, #0d9488); }
+    .btn-pdf { background: linear-gradient(90deg, #e11d48, #f97316); }
+    .btn-conv { background: linear-gradient(90deg, #3b4ca8, #d61f87); }
+
+    .app-link:hover {
+        transform: scale(1.03);
+        filter: brightness(1.08);
+    }
 
     .home-btn {
         display: inline-block;
         margin: 15px 0 0 20px;
         padding: 8px 16px;
-        background-color: #003366;
+        background: linear-gradient(90deg, #003366, #3b4ca8);
         color: white;
         text-decoration: none;
-        border-radius: 5px;
+        border-radius: 8px;
         font-weight: bold;
         font-size: 0.9em;
+        box-shadow: 0 2px 6px rgba(0, 51, 102, 0.2);
     }
 
-    .home-btn:hover { background-color: #002244; }
+    .home-btn:hover { filter: brightness(1.1); }
 
     footer {
         text-align: center;
-        margin: 35px 0 20px;
-        color: #777;
+        margin: 32px 0 20px;
+        color: #64748b;
         font-size: 0.88em;
     }
 </style>
@@ -122,7 +149,7 @@
 
     <div class="tools-grid">
         <!-- UVplotter Card -->
-        <div class="tool-card">
+        <div class="tool-card card-uv">
             <div>
                 <h2>🔬 UVplotter</h2>
                 <p>Visualize UV-Vis absorption spectra instantly for chemistry research.</p>
@@ -132,11 +159,11 @@
                     <li>Export publication-ready <b>1200 DPI</b> JPG plots.</li>
                 </ul>
             </div>
-            <a href="https://sbplot.streamlit.app/" class="app-link" target="_blank" rel="noopener noreferrer">🚀 Launch UVplotter</a>
+            <a href="https://sbplot.streamlit.app/" class="app-link btn-uv" target="_blank" rel="noopener noreferrer">🚀 Launch UVplotter</a>
         </div>
 
         <!-- PDF Studio Card -->
-        <div class="tool-card">
+        <div class="tool-card card-pdf">
             <div>
                 <h2>📄 PDF<span>Studio</span></h2>
                 <p>Clean, darken, and merge scanned PDFs in seconds.</p>
@@ -146,12 +173,26 @@
                     <li><b>PDF Merger:</b> Tile preview, reorder/remove &amp; merge.</li>
                 </ul>
             </div>
-            <a href="https://sbpdfstudio.streamlit.app/" class="app-link" target="_blank" rel="noopener noreferrer">🚀 Launch PDF Studio</a>
+            <a href="https://sbpdfstudio.streamlit.app/" class="app-link btn-pdf" target="_blank" rel="noopener noreferrer">🚀 Launch PDF Studio</a>
+        </div>
+
+        <!-- Markdown/LaTeX Converter Card -->
+        <div class="tool-card card-conv">
+            <div>
+                <h2>📝 Eqn<span>Converter</span></h2>
+                <p>Convert ChatGPT &amp; Gemini Markdown/LaTeX directly to Word.</p>
+                <ul>
+                    <li>Live side-by-side preview for equations &amp; tables.</li>
+                    <li>Powered by <b>Pandoc</b> for clean math formatting.</li>
+                    <li>Password-protected export to <b>.docx</b> files.</li>
+                </ul>
+            </div>
+            <a href="https://sbconverter.streamlit.app/" class="app-link btn-conv" target="_blank" rel="noopener noreferrer">🚀 Launch Converter</a>
         </div>
     </div>
 
     <footer>
-        &copy; 2026 Dr. Snehasis Banerjee | Developed with  Python
+        &copy; 2026 Dr. Snehasis Banerjee | Developed with Python
     </footer>
 </div>
 
