@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UVplotter — Dr. Snehasis Banerjee (snehasis.co.in)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+    .top-brand-bar {
+      height: 44px;
+      background: linear-gradient(90deg, #1B365D, #6A0DAD);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 14px;
+    }
+    .top-brand-bar a {
+      color: #FFD166;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .top-brand-bar a:hover { text-decoration: underline; }
+    iframe {
+      width: 100%;
+      height: calc(100vh - 44px);
+      border: none;
+      display: block;
+    }
+    /* Covers Streamlit's bottom-left badge */
+    .left-brand-shield {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 245px;
+      height: 42px;
+      background: #F0F2F6;
+      color: #1B365D;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-top: 1px solid #DCE1E8;
+      border-right: 1px solid #DCE1E8;
+      z-index: 9999;
+    }
+    .left-brand-shield:hover {
+      color: #6A0DAD;
+      text-decoration: underline;
+    }
+    /* Covers Streamlit's bottom-right embed badge */
+    .corner-brand-shield {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      width: 195px;
+      height: 42px;
+      background: #1B365D;
+      color: #FFD166;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border-top-left-radius: 8px;
+      z-index: 9999;
+      box-shadow: -2px -2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .corner-brand-shield:hover {
+      background: #6A0DAD;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-brand-bar">
+    <span><strong>UVplotter</strong> • Dr. Snehasis Banerjee</span>
+    <a href="https://snehasis.co.in">← Back to snehasis.co.in (Notes, G.O.s &amp; Tools)</a>
+  </div>
+
+  <iframe
+    src="https://sbplot.streamlit.app/?embed=true"
+    allow="clipboard-read; clipboard-write"
+    title="UVplotter">
+  </iframe>
+
+  <a class="left-brand-shield" href="https://snehasis.co.in" target="_blank">
+    Dr. Snehasis Banerjee • UVplotter
+  </a>
+
+  <a class="corner-brand-shield" href="https://snehasis.co.in" target="_blank">
+    🌐 snehasis.co.in
+  </a>
+</body>
+</html>
